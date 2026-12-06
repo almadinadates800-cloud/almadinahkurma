@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toko</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img id="logo" alt="" hidden><span id="brandName">Memuat…</span></div>
+  <button class="cart-btn" id="openCart" aria-label="Keranjang">🛒 <span id="cartCount">0</span></button>
+</header>
+
+<main id="shop">
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <h1 id="heroTitle"></h1>
+      <p id="heroDesc"></p>
+      <div class="hero-actions">
+        <a class="btn" href="#katalog">Belanja Sekarang</a>
+        <a class="btn ghost" id="waBtn" target="_blank" rel="noopener">Chat WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="katalog">
+    <div class="chips" id="chips"></div>
+    <div id="featuredWrap" hidden><h2>Produk Unggulan</h2><div class="grid" id="featured"></div></div>
+    <h2 id="allTitle">Semua Produk</h2>
+    <div class="grid" id="grid"><p class="muted">Memuat produk…</p></div>
+  </section>
+</main>
+
+<section id="done" hidden class="done">
+  <div class="done-box">
+    <div class="big">✅</div>
+    <h2>Pesanan Diterima</h2>
+    <p>Nomor pesanan Anda:</p>
+    <div class="orderno" id="doneNo"></div>
+    <p class="muted">Pesanan sudah tersimpan. Kami akan mengecek ongkos kirim dan mengirim invoice lewat WhatsApp.</p>
+    <a class="btn" id="doneWa" target="_blank" rel="noopener">Lanjut ke WhatsApp</a>
+    <button class="btn ghost" id="doneBack">Kembali Belanja</button>
+  </div>
+</section>
+
+<footer class="foot" id="foot"></footer>
+
+<!-- Keranjang -->
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer-head"><h3>Keranjang</h3><button id="closeCart" class="x">✕</button></div>
+  <div id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+<div class="backdrop" id="backdrop" hidden></div>
+
+<!-- Checkout -->
+<div class="modal" id="modal" hidden>
+  <form class="modal-box" id="form">
+    <div class="drawer-head"><h3>Data Pengiriman</h3><button type="button" id="closeForm" class="x">✕</button></div>
+    <label>Nama lengkap<input name="name" required autocomplete="name"></label>
+    <label>Nomor WhatsApp aktif<input name="phone" required inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel"></label>
+    <label>Alamat lengkap<textarea name="address" rows="3" required></textarea></label>
+    <div class="two">
+      <label>Kecamatan<input name="district" required></label>
+      <label>Kota/Kabupaten<input name="city" required></label>
+    </div>
+    <div class="two">
+      <label>Provinsi<input name="province" required></label>
+      <label>Kode pos<input name="postal" required inputmode="numeric" maxlength="5"></label>
+    </div>
+    <label>Catatan (opsional)<textarea name="note" rows="2"></textarea></label>
+    <p class="muted small">Ongkos kirim belum dihitung. Kami akan mengeceknya dan menginformasikan lewat WhatsApp.</p>
+    <p class="err" id="formErr" hidden></p>
+    <button class="btn block" id="submitBtn" type="submit">PESAN SEKARANG</button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

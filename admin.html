@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dashboard Owner</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login" class="login" hidden>
+  <form id="loginForm" class="login-box">
+    <h1>Dashboard Owner</h1>
+    <p class="muted">Masuk untuk mengelola usaha Anda.</p>
+    <label>Email<input type="email" name="email" required autocomplete="username"></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+    <p class="err" id="loginErr" hidden></p>
+    <button class="btn block" type="submit">Masuk</button>
+  </form>
+</section>
+
+<!-- APLIKASI -->
+<div id="app" hidden>
+  <header class="mtop">
+    <button id="menuBtn" class="btn ghost sm" aria-label="Menu">☰</button>
+    <strong id="pageTitle">Dashboard</strong>
+    <span></span>
+  </header>
+  <nav id="side" class="side">
+    <div class="side-brand" id="sideBrand">Owner</div>
+    <a href="#dashboard" data-p="dashboard">📊 Dashboard</a>
+    <a href="#orders" data-p="orders">🧾 Pesanan Masuk</a>
+    <a href="#products" data-p="products">🥛 Produk</a>
+    <a href="#stock" data-p="stock">📦 Manajemen Stok</a>
+    <a href="#materials" data-p="materials">🧪 Bahan Baku &amp; HPP</a>
+    <a href="#invoice" data-p="invoice">📄 Invoice</a>
+    <a href="#sales" data-p="sales">📈 Laporan Penjualan</a>
+    <a href="#finance" data-p="finance">💰 Laporan Keuangan</a>
+    <a href="#expenses" data-p="expenses">💸 Pengeluaran</a>
+    <a href="#settings" data-p="settings">⚙️ Pengaturan</a>
+    <a href="index.html" target="_blank" rel="noopener">🛍️ Lihat Toko</a>
+    <button class="linkbtn" data-act="logout">Keluar</button>
+  </nav>
+  <main id="content" class="content">Memuat…</main>
+</div>
+
+<div class="overlay" id="modal" hidden><div class="modal-box" id="modalBox"></div></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
